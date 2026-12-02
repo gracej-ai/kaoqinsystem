@@ -14,7 +14,7 @@
 </head>
 <body><div class="app"><aside class="sidebar"><div class="brand"><div class="logo">✓</div>考勤管家</div><div class="nav-label">工作台</div><nav class="nav" id="sideNav"><button class="active" data-page="overview"><span class="ico">▦</span>考勤概览</button><button data-page="records"><span class="ico">◷</span>考勤记录</button><button data-page="leave"><span class="ico">▤</span>请假管理 <span id="leaveBadge"></span></button><button data-page="staff"><span class="ico">♙</span>员工管理</button></nav><div class="side-bottom">本地数据自动保存<br>考勤管家 · 简易版</div></aside><main class="main"><header class="topbar"><div><div class="crumb">工作台 / <span id="crumb">考勤概览</span></div><h1 id="pageTitle">早上好，今天考勤情况怎么样？</h1></div><div class="top-actions"><span class="today" id="todayText"></span><button class="btn" onclick="openModal('leave')">＋ 申请请假</button><button class="btn primary" onclick="openModal('clock')">◷ 员工打卡</button></div></header>
 <section class="section active" id="overview"><div class="cards" id="summaryCards"></div><div class="layout"><div><div class="panel"><div class="panel-head"><div><div class="panel-title">今日考勤</div><div class="panel-sub" id="todaySub"></div></div><div class="filters"><select class="select" id="deptFilter" onchange="renderOverview()"><option value="全部部门">全部部门</option></select></div></div><div class="table-wrap"><table><thead><tr><th>员工</th><th>考勤时段</th><th>状态</th></tr></thead><tbody id="todayTable"></tbody></table></div></div><div class="panel"><div class="panel-head"><div><div class="panel-title">本月考勤汇总</div><div class="panel-sub">按员工统计出勤与请假</div></div><button class="btn small" onclick="go('records')">查看记录 →</button></div><div class="table-wrap"><table><thead><tr><th>员工</th><th>出勤</th><th>迟到</th><th>请假</th></tr></thead><tbody id="monthlyTable"></tbody></table></div></div></div><div><div class="panel"><div class="panel-head"><div><div class="panel-title">最近动态</div><div class="panel-sub">今天的打卡和审批动态</div></div></div><div class="activity" id="activity"></div></div><div class="panel"><div class="panel-head"><div><div class="panel-title">待处理请假</div><div class="panel-sub">等待审批的申请</div></div><button class="btn small" onclick="go('leave')">全部 →</button></div><div id="pendingList"></div></div></div></div></section>
-<section class="section" id="records"><div class="panel"><div class="panel-head"><div><div class="panel-title">考勤记录</div><div class="panel-sub">可按员工查看个人记录，或查看全员</div></div><div class="filters"><div id="recordDateControl"><input id="recordDate" type="date" onchange="renderRecords()"></div><select class="select" id="recordPerson" onchange="renderRecords()"><option value="">所有员工</option></select><div class="view-toggle"><button class="btn small active" id="tableViewBtn" onclick="setRecordView('table')">列表</button><button class="btn small" id="calendarViewBtn" onclick="setRecordView('calendar')">日历</button></div><button class="btn small" id="exportRecordsButton" onclick="exportCsv()">⇩ 导出 CSV</button><button class="btn small" onclick="openCalendarExport()">⇩ 导出日历</button></div></div><div class="table-wrap" id="recordsTableWrap"><table><thead><tr><th>日期</th><th>员工</th><th>考勤时段</th><th>状态</th></tr></thead><tbody id="recordTable"></tbody></table></div><div id="recordCalendar" style="display:none"><div class="calendar-toolbar"><button class="btn small" onclick="moveCalendar(-1)">‹ 上个月</button><input id="calendarMonth" type="month" onchange="renderCalendar()"><button class="btn small" onclick="moveCalendar(1)">下个月 ›</button><span class="subtle">选择“所有员工”查看全员每日记录</span></div><div class="calendar-weekdays"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div><div class="calendar-grid" id="calendarGrid"></div></div></div></section>
+<section class="section" id="records"><div class="panel"><div class="panel-head"><div><div class="panel-title">考勤记录</div><div class="panel-sub">可按员工查看个人记录，或查看全员</div></div><div class="filters"><div id="recordDateControl"><input id="recordDate" type="date" onchange="renderRecords()"></div><select class="select" id="recordPerson" onchange="renderRecords()"><option value="">所有员工</option></select><div class="view-toggle"><button class="btn small active" id="tableViewBtn" onclick="setRecordView('table')">列表</button><button class="btn small" id="calendarViewBtn" onclick="setRecordView('calendar')">日历</button></div><button class="btn small" id="exportRecordsButton" onclick="exportCsv()">⇩ 导出 CSV</button><button class="btn small" onclick="openCalendarExport()">⇩ 导出日历</button><button class="btn small" onclick="openCalendarExport('xlsx')">⇩ 导出 Excel</button></div></div><div class="table-wrap" id="recordsTableWrap"><table><thead><tr><th>日期</th><th>员工</th><th>考勤时段</th><th>状态</th></tr></thead><tbody id="recordTable"></tbody></table></div><div id="recordCalendar" style="display:none"><div class="calendar-toolbar"><button class="btn small" onclick="moveCalendar(-1)">‹ 上个月</button><input id="calendarMonth" type="month" onchange="renderCalendar()"><button class="btn small" onclick="moveCalendar(1)">下个月 ›</button><span class="subtle">选择“所有员工”查看全员每日记录</span></div><div class="calendar-weekdays"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div><div class="calendar-grid" id="calendarGrid"></div></div></div></section>
 <section class="section" id="leave"><div class="panel"><div class="panel-head"><div><div class="panel-title">请假申请</div><div class="panel-sub">查看申请并记录审批状态</div></div><button class="btn primary small" onclick="openModal('leave')">＋ 新建申请</button></div><div class="table-wrap"><table><thead><tr><th>员工</th><th>类型</th><th>请假日期</th><th>原因</th><th>状态</th><th>操作</th></tr></thead><tbody id="leaveTable"></tbody></table></div></div></section>
 <section class="section" id="staff"><div class="panel"><div class="panel-head"><div><div class="panel-title">员工管理</div><div class="panel-sub">维护员工基础信息和部门</div></div><button class="btn primary small" onclick="openModal('staff')">＋ 添加员工</button></div><div class="table-wrap"><table><thead><tr><th>员工</th><th>部门</th><th>工号</th><th>今日状态</th><th>操作</th></tr></thead><tbody id="staffTable"></tbody></table></div></div></section></main><nav class="mobile-nav" id="mobileNav"><button class="active" data-page="overview"><span class="ico">▦</span>概览</button><button data-page="records"><span class="ico">◷</span>记录</button><button data-page="leave"><span class="ico">▤</span>请假</button><button data-page="staff"><span class="ico">♙</span>员工</button></nav></div>
 <div class="auth-gate" id="authGate"><div class="auth-box"><div class="logo" style="margin-bottom:16px">✓</div><h2>登录考勤管家</h2><p>登录团队账号，在手机和电脑之间同步考勤数据。</p><form id="authForm"><div class="field"><label>邮箱</label><input type="email" name="email" required autocomplete="username" placeholder="name@example.com"></div><div class="field"><label>密码</label><input type="password" name="password" required minlength="6" autocomplete="current-password" placeholder="至少 6 位"></div><button class="btn primary" id="authSubmit">登录</button><button class="btn" type="button" id="signupBtn">创建账号</button></form><div class="auth-note" id="authNote">请使用团队管理员已加入名单的邮箱注册或登录。</div></div></div><div class="cloud-status" id="cloudStatus">云端未连接</div><div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-head"><h2 id="modalTitle"></h2><button class="close" onclick="closeModal()">×</button></div><div id="modalBody"></div></div></div><div class="toast" id="toast"></div>
@@ -32,11 +32,14 @@ function clockOut(id){const r=record(todayKey,id);if(!r.in){toast('请先完成�
 function openModal(type){const backdrop=document.getElementById('modalBackdrop'),body=document.getElementById('modalBody');if(type==='clock'){document.getElementById('modalTitle').textContent='员工考勤记录';const first=db.staff[0],initial=first?record(todayKey,first.id):{in:'',out:'',periods:[]};body.innerHTML=`<div class="form-grid"><div class="field full"><label>选择员工</label><select id="clockStaff" onchange="loadClockRecord()">${db.staff.map(s=>`<option value="${esc(s.id)}">${esc(s.name)} · ${esc(s.dept)}</option>`).join('')}</select></div><div class="field full"><label>日期</label><input id="clockDate" type="date" value="${todayKey}" max="${todayKey}" onchange="loadClockRecord()" required></div><div class="field full"><label>记录方式</label><select id="clockMode" onchange="renderClockInputs()"><option value="clock">上下班时间</option><option value="single">一个自定义时段</option><option value="multiple">多个时段</option></select></div><div class="field full" id="clockInputs"></div><div class="field full"><span class="subtle">可选择过去日期；修改已有记录时会先确认。多个时段请分别填写开始和结束时间。</span></div></div><div class="modal-actions"><button class="btn" onclick="closeModal()">取消</button><button class="btn primary" onclick="saveClockRecord()">保存考勤记录</button></div>`;document.getElementById('clockMode').value=initial.periods?.length>1?'multiple':initial.periods?.length===1?'single':'clock';renderClockInputs()}else if(type==='leave'){document.getElementById('modalTitle').textContent='新建请假申请';body.innerHTML=`<form id="leaveForm"><div class="form-grid"><div class="field full"><label>员工</label><select name="staff" required>${db.staff.map(s=>`<option value="${esc(s.id)}">${esc(s.name)} · ${esc(s.dept)}</option>`).join('')}</select></div><div class="field"><label>请假类型</label><select name="type"><option>年假</option><option>事假</option><option>病假</option><option>调休</option><option>其他</option></select></div><div class="field"><label>请假时长</label><select name="dayPart"><option value="full">全天</option><option value="morning">上午半天</option><option value="afternoon">下午半天</option></select></div><div class="field"><label>开始日期</label><input type="date" name="from" value="${todayKey}" required></div><div class="field"><label>结束日期</label><input type="date" name="to" value="${todayKey}" required></div><div class="field full"><span class="subtle">请假按工作日计算，周六、周日自动跳过。</span></div><div class="field full"><label>请假原因</label><textarea name="reason" placeholder="填写请假原因（选填）"></textarea></div></div><div class="modal-actions"><button type="button" class="btn" onclick="closeModal()">取消</button><button class="btn primary">提交申请</button></div></form>`;document.getElementById('leaveForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),from=f.get('from'),to=f.get('to'),dayPart=f.get('dayPart');if(dayPart!=='full'&&from!==to){toast('半天假请将开始和结束日期设为同一天');return}db.leaves.push({staff:f.get('staff'),type:f.get('type'),from,to,dayPart,reason:f.get('reason'),status:'待审批'});save();closeModal();render();toast('请假申请已提交')}}else{document.getElementById('modalTitle').textContent='添加员工';body.innerHTML=`<form id="staffForm"><div class="form-grid"><div class="field"><label>姓名</label><input name="name" required placeholder="例如：赵敏"></div><div class="field"><label>工号</label><input name="id" placeholder="留空自动生成"></div><div class="field full"><label>部门</label><input name="dept" required placeholder="例如：运营部"></div></div><div class="modal-actions"><button type="button" class="btn" onclick="closeModal()">取消</button><button class="btn primary">添加员工</button></div></form>`;document.getElementById('staffForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),id=f.get('id')||`E${String(Date.now()).slice(-4)}`;if(db.staff.some(s=>s.id===id)){toast('该工号已存在');return}db.staff.push({id,name:f.get('name'),dept:f.get('dept')});save();closeModal();render();toast('员工添加成功')}}backdrop.classList.add('open')}
 function periodRowHtml(p,index,removable){return `<div class="period-row"><span class="period-label">时段 ${index+1}</span><div class="field"><label>开始</label><input class="period-start" type="time" value="${esc(p.start||'')}"></div><div class="field"><label>结束</label><input class="period-end" type="time" value="${esc(p.end||'')}"></div>${removable?'<button class="btn small period-remove" onclick="removePeriod(this)">删除</button>':''}</div>`}function renderClockInputs(){const id=document.getElementById('clockStaff')?.value,date=document.getElementById('clockDate')?.value,mode=document.getElementById('clockMode')?.value,target=document.getElementById('clockInputs');if(!target)return;const r=id&&date?record(date,id):{in:'',out:'',periods:[]},periods=attendancePeriods(r);if(mode==='clock'){target.innerHTML=`<div class="form-grid"><div class="field"><label>上班时间</label><input id="clockInTime" type="time" value="${r.in||''}"></div><div class="field"><label>下班时间</label><input id="clockOutTime" type="time" value="${r.out||''}"></div></div>`}else if(mode==='single'){target.innerHTML=periodRowHtml(periods[0]||{start:'',end:''},0,false)}else{const rows=periods.length?periods:[{start:'',end:''}];target.innerHTML=`<div id="periodRows">${rows.map((p,i)=>periodRowHtml(p,i,true)).join('')}</div><button class="btn small" style="margin-top:8px" onclick="addPeriod()">＋ 添加时段</button>`}}function addPeriod(){const rows=document.getElementById('periodRows');if(rows)rows.insertAdjacentHTML('beforeend',periodRowHtml({start:'',end:''},rows.children.length,true))}function removePeriod(button){const rows=document.getElementById('periodRows'),row=button.closest('.period-row');if(!rows||!row)return;if(rows.children.length>1)row.remove();else{row.querySelector('.period-start').value='';row.querySelector('.period-end').value=''}}function loadClockRecord(){const id=document.getElementById('clockStaff')?.value,date=document.getElementById('clockDate')?.value;if(!id||!date)return;const r=record(date,id),mode=document.getElementById('clockMode');mode.value=Array.isArray(r.periods)&&r.periods.length>1?'multiple':Array.isArray(r.periods)&&r.periods.length===1?'single':'clock';renderClockInputs()}function saveClockRecord(){const id=document.getElementById('clockStaff')?.value,date=document.getElementById('clockDate')?.value,mode=document.getElementById('clockMode')?.value;if(!id)return toast('请先添加员工');if(!date)return toast('请选择日期');if(date>todayKey)return toast('不能补录未来日期的考勤');const r=record(date,id);let nextIn='',nextOut='',periods=[];if(mode==='clock'){const a=document.getElementById('clockInTime').value,b=document.getElementById('clockOutTime').value;if(!a&&!b)return toast('请至少填写一个时间');nextIn=a||r.in;nextOut=b||r.out;if(nextOut&&!nextIn)return toast('填写下班时间前，请先填写上班时间')}else{const rows=Array.from(document.querySelectorAll('#clockInputs .period-row'));for(const row of rows){const start=row.querySelector('.period-start').value,end=row.querySelector('.period-end').value;if(!start&&!end)continue;if(!start||!end)return toast('每个时段都需要填写开始和结束时间');if(start>=end)return toast('每段时间的结束时间必须晚于开始时间');periods.push({start,end})}if(!periods.length)return toast('请至少填写一个完整时段');periods.sort((a,b)=>a.start.localeCompare(b.start));for(let i=1;i<periods.length;i++)if(periods[i].start<periods[i-1].end)return toast('多个时段不能互相重叠');nextIn=periods[0].start;nextOut=periods[periods.length-1].end}const nextPeriods=mode==='clock'?[]:periods,changed=nextIn!==r.in||nextOut!==r.out||JSON.stringify(nextPeriods)!==JSON.stringify(r.periods||[]);if(!changed)return toast('考勤记录没有变化');if((r.in||r.out||(r.periods&&r.periods.length))&&!confirm('该员工此日期已有考勤记录，确定覆盖修改吗？'))return;const leaveStatus=r.status==='请假'||r.status.startsWith('半天假'),status=leaveStatus?r.status:mode==='clock'?(isWeekend(date)?'正常':nextIn>'09:00'?'迟到':'正常'):'正常';db.records[date]||={};db.records[date][id]={...r,in:nextIn,out:nextOut,status,periods:nextPeriods};save();closeModal();render();toast(staffName(id)+' '+date+' 考勤记录已保存')}
 function closeModal(){document.getElementById('modalBackdrop').classList.remove('open')}function approve(i,yes){db.leaves[i].status=yes?'已批准':'已拒绝';if(yes){const l=db.leaves[i];for(let d=new Date(l.from+'T00:00:00');iso(d)<=l.to;d.setDate(d.getDate()+1)){const k=iso(d);if(isWeekend(k))continue;db.records[k]||={};db.records[k][l.staff]={...record(k,l.staff),status:l.dayPart&&l.dayPart!=='full'?('半天假（'+(l.dayPart==='morning'?'上午':'下午')+'）'):'请假'}}}save();render();toast(yes?'已批准请假申请':'已拒绝请假申请')}function removeStaff(id){if(!confirm(`确定移除 ${staffName(id)}？`))return;db.staff=db.staff.filter(s=>s.id!==id);save();render();toast('员工已移除')}
-function openCalendarExport() {
+function openCalendarExport(format = 'ics') {
   const byMonth = recordsView === 'calendar';
   const scope = byMonth ? calendarMonth : (document.getElementById('recordDate').value || todayKey);
   const dialog = document.getElementById('icsDialog');
   dialog.dataset.scope = scope;
+  dialog.dataset.format = format;
+  document.getElementById('icsHeading').textContent = format === 'xlsx' ? '导出考勤 Excel' : '导出考勤日历';
+  document.getElementById('exportFileButton').textContent = '导出 .' + format + ' 文件';
   document.getElementById('icsScope').textContent = '导出范围 · ' + scope;
   document.getElementById('icsMessage').textContent = '';
   const selected = document.getElementById('recordPerson').value;
@@ -96,19 +99,100 @@ function buildAttendanceCalendar(scope, people) {
   lines.push('END:VCALENDAR');
   return lines.map(foldCalendarLine).join('\r\n')+'\r\n';
 }
-function downloadCalendar() {
+let excelLibraryPromise;
+function loadExcelLibrary() {
+  if (window.ExcelJS) return Promise.resolve(window.ExcelJS);
+  if (!excelLibraryPromise) {
+    excelLibraryPromise = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js';
+      script.onload = () => resolve(window.ExcelJS);
+      script.onerror = () => { script.remove(); excelLibraryPromise = null; reject(new Error('Excel load failed')); };
+      document.head.appendChild(script);
+    });
+  }
+  return excelLibraryPromise;
+}
+async function buildExcelWorkbook(scope, people) {
+  const Excel = await loadExcelLibrary();
+  const book = new Excel.Workbook();
+  const monthly = scope.length === 7;
+  const calendar = monthly ? book.addWorksheet('月历') : null;
+  const detail = book.addWorksheet('考勤明细');
+  const headings = ['日期','工号','姓名','部门','考勤时段','状态'];
+  detail.addRow(headings);
+  const widths = [15,20,18,18,42,20];
+  detail.columns.forEach((column, index) => { column.width = widths[index]; });
+  const dates = [];
+  const first = monthly ? scope + '-01' : scope;
+  for (const cursor = new Date(first + 'T12:00:00'); iso(cursor).startsWith(scope); cursor.setDate(cursor.getDate()+1)) {
+    dates.push(iso(cursor));
+  }
+  for (const date of dates) {
+    for (const person of people) {
+      const entry = record(date, person.id);
+      detail.addRow([date, String(person.id), person.name, person.dept || '', attendanceRange(entry), entry.status]);
+    }
+  }
+  detail.autoFilter = 'A1:F1';
+  if (calendar) {
+    calendar.addRow([scope, '周一','周二','周三','周四','周五','周六','周日']);
+    calendar.columns.forEach(column => { column.width = 21; });
+    const offset = (new Date(first + 'T12:00:00').getDay()+6)%7;
+    const slots = Array(offset).fill('').concat(dates);
+    for (let start = 0; start < slots.length; start += 7) {
+      const week = slots.slice(start, start+7);
+      const band = calendar.addRow(['日期', ...week]);
+      band.font = {bold:true};
+      band.eachCell(cell => { cell.fill = {type:'pattern',pattern:'solid',fgColor:{argb:'FFEAF0FF'}}; });
+      for (const person of people) {
+        const values = week.map(date => {
+          if (!date) return '';
+          const entry = record(date,person.id);
+          if (hasAttendance(entry)) return attendanceRange(entry).split(' / ').concat(entry.status).join('\n');
+          return entry.status === '休息' ? '' : entry.status;
+        });
+        const row = calendar.addRow([person.name, ...values]);
+        row.alignment = {wrapText:true,vertical:'middle'};
+        row.height = 16 * Math.max(...values.map(value => value.split('\n').length)) + 5;
+      }
+    }
+  }
+  for (const sheet of book.worksheets) {
+    sheet.views = [{state:'frozen',ySplit:1}];
+    sheet.getRow(1).eachCell(cell => {
+      cell.font = {bold:true,color:{argb:'FFFFFFFF'}};
+      cell.fill = {type:'pattern',pattern:'solid',fgColor:{argb:'FF36599F'}};
+    });
+  }
+  return book.xlsx.writeBuffer();
+}
+async function downloadAttendanceFile() {
   const dialog = document.getElementById('icsDialog');
   const scope = dialog.dataset.scope;
   const ids = new Set(Array.from(dialog.querySelectorAll('input:checked'), box => box.value));
   const people = db.staff.filter(person => ids.has(String(person.id)));
   const message = document.getElementById('icsMessage');
   if (!people.length) { message.textContent = '请至少选择一位员工'; return; }
-  const file = buildAttendanceCalendar(scope, people);
+  const format = dialog.dataset.format;
+  const excel = format === 'xlsx';
+  const button = document.getElementById('exportFileButton');
+  button.disabled = true;
+  let file;
+  try {
+    message.textContent = '正在生成文件…';
+    file = excel ? await buildExcelWorkbook(scope, people) : buildAttendanceCalendar(scope, people);
+  } catch {
+    message.textContent = '导出失败，请检查网络后重试';
+    return;
+  } finally {
+    button.disabled = false;
+  }
   if (!file) { message.textContent = '所选员工在此期间没有可导出的考勤记录'; return; }
-  const url = URL.createObjectURL(new Blob([file], {type:'text/calendar;charset=utf-8'}));
+  const url = URL.createObjectURL(new Blob([file], {type:excel ? 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' : 'text/calendar;charset=utf-8'}));
   const link = document.createElement('a');
   link.href = url;
-  link.download = '考勤-'+scope+'-'+(people.length===1 ? people[0].name : people.length+'人')+'.ics';
+  link.download = '考勤-'+scope+'-'+(people.length===1 ? people[0].name : people.length+'人')+'.'+format;
   dialog.appendChild(link);
   link.click();
   link.remove();
@@ -121,5 +205,5 @@ function exportCsv(){const date=document.getElementById('recordDate').value||tod
 <div style="display:flex;gap:8px"><button class="btn small" onclick="selectExportPeople(true)">全选</button><button class="btn small" onclick="selectExportPeople(false)">清空</button></div>
 <div id="icsPeople" role="group" aria-label="选择员工" style="margin:12px 0;max-height:38vh;overflow:auto"></div>
 <p id="icsMessage" role="status"></p>
-<div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn small" onclick="document.getElementById('icsDialog').close()">取消</button><button class="btn small" onclick="downloadCalendar()">导出 .ics 文件</button></div>
+<div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn small" onclick="document.getElementById('icsDialog').close()">取消</button><button class="btn small" id="exportFileButton" onclick="downloadAttendanceFile()">导出 .ics 文件</button></div>
 </dialog></body></html>
